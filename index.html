@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烨子设计作品展</title>
+<style>
+/* 全局初始化 */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    min-height:100vh;
+    background:#0c0c12;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:system-ui, sans-serif;
+}
+
+/* 标题样式：米开飘逸行楷 + 透明立体效果 */
+.main-title{
+    font-family:"MiKaiPiaoYiXingKai", "Microsoft YaHei", sans-serif;
+    font-size:clamp(2.4rem,6vw,4rem);
+    color:#ffffff;
+    letter-spacing:8px;
+    margin-bottom:60px;
+    /* 多层阴影实现透明立体边缘效果 */
+    text-shadow:
+        1px 1px 0 rgba(255,255,255,0.25),
+        2px 2px 0 rgba(255,255,255,0.18),
+        3px 3px 8px rgba(180, 200, 255, 0.35),
+        0 0 22px rgba(130, 160, 255, 0.22);
+    text-align:center;
+}
+
+/* 3D透视容器 */
+.perspective-wrap{
+    width:min(860px,92vw);
+    height:420px;
+    perspective:1200px;
+}
+.gallery-3d{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:rotateLoop 32s linear infinite;
+}
+/* 鼠标悬停暂停旋转 */
+.perspective-wrap:hover .gallery-3d{
+    animation-play-state:paused;
+}
+
+/* 画廊卡片通用样式 */
+.card{
+    width:260px;
+    height:360px;
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform-origin:center center -360px;
+    transform:translate(-50%, -50%);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 24px rgba(140,170,255,0.2);
+    transition:transform 0.4s ease;
+    background:#1a1a26;
+}
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+.card:hover{
+    transform:translate(-50%, -50%) scale(1.08);
+    box-shadow:0 0 36px rgba(160,190,255,0.45);
+}
+
+/* 6张卡片环形角度分配 */
+.card:nth-child(1){transform:translate(-50%, -50%) rotateY(0deg) translateZ(360px);}
+.card:nth-child(2){transform:translate(-50%, -50%) rotateY(60deg) translateZ(360px);}
+.card:nth-child(3){transform:translate(-50%, -50%) rotateY(120deg) translateZ(360px);}
+.card:nth-child(4){transform:translate(-50%, -50%) rotateY(180deg) translateZ(360px);}
+.card:nth-child(5){transform:translate(-50%, -50%) rotateY(240deg) translateZ(360px);}
+.card:nth-child(6){transform:translate(-50%, -50%) rotateY(300deg) translateZ(360px);}
+
+/* 自动旋转动画 */
+@keyframes rotateLoop{
+    from{transform:rotateY(0deg);}
+    to{transform:rotateY(360deg);}
+}
+
+/* 移动端适配 */
+@media(max-width:700px){
+    .perspective-wrap{height:320px;}
+    .card{width:180px;height:250px;}
+    .card:nth-child(n){transform-origin:center center -260px;}
+}
+
+/* 字体兼容提示：如果你本地安装了米开飘逸行楷会完美渲染，未安装会自动降级 */
+@font-face{
+    font-family:"MiKaiPiaoYiXingKai";
+    src:url("MiKaiPiaoYiXingKai.ttf");
+    font-display:swap;
+}
+</style>
+</head>
+<body>
+
+<h1 class="main-title">烨子设计作品展</h1>
+
+<div class="perspective-wrap">
+    <div class="gallery-3d">
+        <div class="card">
+            <img src="work1.jpg" alt="非遗宫灯 & 易拉宝设计">
+        </div>
+        <div class="card">
+            <img src="work2.jpg" alt="HBN包装设计1">
+        </div>
+        <div class="card">
+            <img src="work3.jpg" alt="HBN包装延展">
+        </div>
+        <div class="card">
+            <img src="work4.jpg" alt="美加净牙膏伴手礼">
+        </div>
+        <div class="card">
+            <img src="work5.jpg" alt="噶尔石榴农产品包装">
+        </div>
+        <div class="card">
+            <img src="work6.jpg" alt="良渚海报系列">
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
