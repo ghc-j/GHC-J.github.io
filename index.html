@@ -6,76 +6,74 @@
 <title>烨子设计作品展</title>
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 body{
-    min-height:100vh;
-    background:#0c0c12;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    font-family:system-ui, sans-serif;
+    min-height: 100vh;
+    background: #0c0c12;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, sans-serif;
 }
 .title{
-    font-size:64px;
-    color:#fff;
+    font-size: 64px;
+    color: #fff;
     text-shadow: 0 0 16px #ccccff88;
-    margin-bottom:80px;
-    z-index:9;
+    margin-bottom: 80px;
+    z-index: 9;
 }
-/* 3D舞台容器 */
 .wrap{
-    width:320px;
-    height:420px;
-    position:relative;
-    perspective:1200px;
+    width: 320px;
+    height: 420px;
+    position: relative;
+    perspective: 1200px;
 }
 .box{
-    width:100%;
-    height:100%;
-    position:absolute;
-    transform-style:preserve-3d;
-    animation: rotate 24s linear infinite;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: rotate 28s linear infinite;
 }
-/* 每张卡片通用样式 */
 .card{
-    width:220px;
-    height:320px;
-    background:#222430;
-    border-radius:12px;
-    padding:10px;
-    position:absolute;
-    left:50%;
-    top:50%;
-    margin-left:-110px;
-    margin-top:-160px;
+    width: 220px;
+    height: 320px;
+    background: #222430;
+    border-radius: 12px;
+    padding: 10px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -110px;
+    margin-top: -160px;
     box-shadow: 0 0 20px #6078ff33;
 }
 .card img{
-    width:100%;
-    height:calc(100% - 32px);
-    object-fit:cover;
-    border-radius:6px;
-    display:block;
+    width: 100%;
+    height: calc(100% - 32px);
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
 }
 .card p{
-    color:#eee;
-    text-align:center;
-    margin-top:8px;
-    font-size:14px;
+    color: #eee;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 14px;
 }
-
-/* 六张卡片环绕角度 */
+/* 7张卡片均分360°，每张间隔约51.43° */
 .c1{transform: rotateY(0deg) translateZ(360px);}
-.c2{transform: rotateY(60deg) translateZ(360px);}
-.c3{transform: rotateY(120deg) translateZ(360px);}
-.c4{transform: rotateY(180deg) translateZ(360px);}
-.c5{transform: rotateY(240deg) translateZ(360px);}
-.c6{transform: rotateY(300deg) translateZ(360px);}
+.c2{transform: rotateY(51.43deg) translateZ(360px);}
+.c3{transform: rotateY(102.86deg) translateZ(360px);}
+.c4{transform: rotateY(154.29deg) translateZ(360px);}
+.c5{transform: rotateY(205.71deg) translateZ(360px);}
+.c6{transform: rotateY(257.14deg) translateZ(360px);}
+.c7{transform: rotateY(308.57deg) translateZ(360px);}
 
 @keyframes rotate{
     0%{transform: rotateY(0deg);}
@@ -87,34 +85,33 @@ body{
 <h1 class="title">烨子设计作品展</h1>
 <div class="wrap">
     <div class="box">
-        <!-- ==========重点修改这里==========
-        把 work1.jpg work2.jpg 换成你上传图片的文件名！！
-        图片必须上传到仓库，和index.html放一起！
-        图片名字不要中文！！
-        -->
         <div class="card c1">
             <img src="work1.jpg" alt="作品">
-            <p>非遗宫灯 & 易拉宝设计</p>
+            <p>作品一名称</p>
         </div>
         <div class="card c2">
             <img src="work2.jpg" alt="作品">
-            <p>系列文创设计</p>
+            <p>作品二名称</p>
         </div>
         <div class="card c3">
             <img src="work3.jpg" alt="作品">
-            <p>城市品牌视觉</p>
+            <p>作品三名称</p>
         </div>
         <div class="card c4">
             <img src="work4.jpg" alt="作品">
-            <p>家具产品设计</p>
+            <p>作品四名称</p>
         </div>
         <div class="card c5">
             <img src="work5.jpg" alt="作品">
-            <p>插画视觉方案</p>
+            <p>作品五名称</p>
         </div>
         <div class="card c6">
             <img src="work6.jpg" alt="作品">
-            <p>包装设计</p>
+            <p>作品六名称</p>
+        </div>
+        <div class="card c7">
+            <img src="work7.jpg" alt="作品">
+            <p>作品七名称</p>
         </div>
     </div>
 </div>
